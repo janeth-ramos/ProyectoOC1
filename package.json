@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "remotion:studio": "remotion studio remotion-video/src/index.ts"
+    "remotion:studio": "remotion studio remotion-video/src/index.ts",
+    "remotion:render": "remotion render remotion-video/src/index.ts MinaJaneth ../mina-janeth/proyecto/entrega/video-animado.mp4 --codec=h264 --crf=19"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.184",
