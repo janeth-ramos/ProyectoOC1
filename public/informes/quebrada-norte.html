@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ficha Monte Carlo · Quebrada Norte · Mina Janeth</title>
+<meta name="description" content="Ficha de aprendizaje Monte Carlo del caso Quebrada Norte. Cifras ilustrativas.">
+<style>
+:root{--violeta:#8b5cf6;--violeta2:#c4b5fd;--fondo:#08060f;--tinta:#ece9f7;--tenue:#a79fc4;--linea:rgba(196,181,253,.16);--panel:rgba(255,255,255,.045)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.35),transparent 60%),
+radial-gradient(800px 500px at 90% 10%,rgba(56,189,248,.12),transparent 55%),
+radial-gradient(700px 500px at 60% 110%,rgba(139,92,246,.18),transparent 60%),var(--fondo)}
+.topo{position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none}
+.barra{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(8,6,15,.72);border-bottom:1px solid var(--linea)}
+.barra .fila{max-width:900px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta2)}
+.logo{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#0b0713;font-weight:800;font-size:11px;letter-spacing:0}
+.barra a{color:var(--tenue);text-decoration:none;font-size:13px}
+.barra a:hover{color:var(--violeta2)}
+main{max-width:820px;margin:0 auto;padding:56px 24px 72px}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta2);border:1px solid var(--linea);background:var(--panel);padding:7px 12px;border-radius:999px;margin-bottom:26px}
+.punto{width:6px;height:6px;border-radius:50%;background:var(--violeta);box-shadow:0 0 12px var(--violeta)}
+h1{font-size:clamp(30px,5.4vw,48px);line-height:1.1;letter-spacing:-.03em;margin:0 0 14px;background:linear-gradient(120deg,#fff 20%,#c4b5fd 70%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta2);margin:44px 0 14px;padding-top:18px;border-top:1px solid var(--linea)}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 16px;color:#ddd6ef}
+strong{color:#fff}
+em{color:var(--violeta2)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:rgba(139,92,246,.14);border:1px solid var(--linea);padding:2px 6px;border-radius:6px;color:#e9e2ff}
+a{color:var(--violeta2)}
+ul,ol{margin:0 0 18px;padding-left:22px}
+li{margin:8px 0;color:#ddd6ef}
+li::marker{color:var(--violeta)}
+.tabla{margin:20px 0 26px;border:1px solid var(--linea);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--tenue);text-align:left;padding:14px 18px;background:rgba(139,92,246,.08)}
+td{padding:13px 18px;border-top:1px solid var(--linea);color:#e7e2f5}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+tbody tr:nth-child(2){background:rgba(139,92,246,.11)}
+tbody tr:nth-child(2) td{color:#fff}
+blockquote{margin:30px 0 0;padding:18px 20px;border-left:3px solid var(--violeta);background:rgba(139,92,246,.08);border-radius:0 12px 12px 0}
+blockquote p{margin:0;font-size:14px;color:var(--tenue)}
+footer{border-top:1px solid var(--linea);margin-top:56px;padding-top:20px;color:var(--tenue);font-size:12.5px}
+footer p{margin:0 0 6px;color:var(--tenue)}
+footer .firma{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;color:var(--violeta2)}
+@media (max-width:560px){main{padding:36px 18px 56px}td:last-child{white-space:nowrap}}
+</style>
+</head>
+<body>
+
+<svg class="topo" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="none" stroke="#8b5cf6" stroke-width="1" opacity=".22">
+<path d="M-50 720 C 180 640, 300 760, 520 700 S 900 560, 1250 640"/>
+<path d="M-50 760 C 180 680, 310 800, 540 740 S 920 600, 1250 680"/>
+<path d="M-50 800 C 190 720, 320 840, 560 780 S 940 640, 1250 720"/>
+<path d="M-50 840 C 200 760, 330 880, 580 820 S 960 680, 1250 760"/>
+<path d="M-50 120 C 160 60, 320 180, 520 110 S 880 -10, 1250 90"/>
+<path d="M-50 160 C 170 100, 330 220, 540 150 S 900 30, 1250 130"/>
+<path d="M-50 200 C 180 140, 340 260, 560 190 S 920 70, 1250 170"/>
+</g>
+</svg>
+<header class="barra"><div class="fila">
+<span class="marca"><span class="logo">MJ</span> Mina Janeth</span>
+<a href="https://monte-carlo-mineria.vercel.app">Plataforma Monte Carlo ↗</a>
+</div></header>
+<main>
+
+<span class="etiqueta"><span class="punto"></span> Demostración · datos inventados</span>
+<h1>Quebrada Norte</h1>
+<p><strong>Demostración · datos inventados · 9 de diciembre de 2026</strong></p>
+<h2>1. El caso</h2>
+<p>Quebrada Norte es un proyecto ficticio de cobre con una ley de 0,58 %, 14 Mt de tonelaje, un precio de US$ 4,00 por libra y un costo de US$ 36,00 por tonelada. La pregunta del estudiante es directa: ¿qué tan riesgoso es? La respuesta corta es que el caso base es atractivo, pero casi uno de cada cinco futuros posibles pierde plata; por eso conviene mirar el P10 antes que el P90.</p>
+<p>Supuestos: ley 0,58 %, tonelaje 14,0 Mt, precio US$ 4,00/lb, costo US$ 36,00/t, 10.000 escenarios.</p>
+<h2>2. Resultado</h2>
+<div class="tabla"><table><thead><tr><th>Escenario</th><th>Margen del proyecto</th></tr></thead><tbody><tr><td>P10 (pesimista)</td><td>−US$ 48,9M</td></tr><tr><td>P50 (base)</td><td>US$ 121M</td></tr><tr><td>P90 (optimista)</td><td>US$ 307M</td></tr><tr><td>Media</td><td>US$ 126M</td></tr><tr><td>Probabilidad de margen negativo</td><td>18,29 %</td></tr></tbody></table></div>
+<h2>3. Como tutor</h2>
+<ul><li><strong>P10:</strong> en el 10 % de los escenarios el margen fue de −US$ 48,9M o peor. Es una pérdida de casi US$ 49 millones: el proyecto puede perder plata, y ese es el escenario que hay que poder resistir antes de mirar el resto.</li><li><strong>P50:</strong> la mitad de los escenarios quedó por debajo de US$ 121M y la otra mitad por encima. Es el caso típico, no el promedio: la media es US$ 126M porque los escenarios muy buenos estiran el promedio hacia arriba.</li><li><strong>P90:</strong> en el 10 % de los escenarios el margen superó US$ 307M. Es el techo razonable, no una promesa. Si alguien te muestra solo este número, te está mostrando la mejor parte de la historia.</li></ul>
+<h2>4. Como consultor</h2>
+<ul><li><strong>El riesgo existe y es medible:</strong> 18,29 % de los escenarios termina con margen negativo. No es un detalle teórico: es casi uno de cada cinco futuros posibles.</li><li><strong>El caso base es sólido:</strong> US$ 121M de margen en la mediana, con una media de US$ 126M. El proyecto no depende de un escenario extraordinario para ser positivo.</li><li><strong>Lo que más mueve el resultado son los ingresos:</strong> si el precio cae 10 %, el P50 baja a US$ 58,7M (−US$ 62,0M); si la ley cae 10 %, pasa exactamente lo mismo, porque ambos multiplican en los ingresos. Un costo 10 % mayor deja el P50 en US$ 70,9M (−US$ 49,8M). Vigila el precio y la ley antes que el costo.</li></ul>
+<h2>5. Ejercicios</h2>
+<ol><li>Si el precio del cobre cae 10 %, ¿el P50 sigue siendo atractivo? Ejecuta el motor con precio US$ 3,60/lb y compara el nuevo P50 con el de esta ficha.</li><li>¿Qué tendría que pasar con el costo para que la probabilidad de margen negativo supere el 30 %? Prueba con US$ 40/t y US$ 42/t, y explica por qué el cambio no es proporcional.</li></ol>
+<h2>6. Cómo se calculó</h2>
+<p>Motor: <code>herramientas/montecarlo.mjs</code> · 10.000 escenarios · semilla 1702902979.</p>
+<p>Fórmula: margen = (tonelaje × ley/100 × recuperación × 2204,62 × precio) − (tonelaje × costo).</p>
+<p>Sensibilidad (P50): precio −10 % → US$ 58,7M (−US$ 62,0M); ley −10 % → US$ 58,7M (−US$ 62,0M); costo +10 % → US$ 70,9M (−US$ 49,8M).</p>
+<p>Fuente de los supuestos: <code>cerebro/supuestos.md</code>. Metodología: <code>cerebro/metodologia.md</code>.</p>
+<blockquote><p>Aviso: las cifras son ilustrativas y no representan un yacimiento, un estudio de factibilidad ni una recomendación de inversión.</p></blockquote>
+
+<footer>
+<p class="firma">Mina Janeth · ficha de aprendizaje</p>
+<p>Generada por un agente con un motor Monte Carlo determinista. Los cálculos se hicieron en tu equipo; el texto lo redactó el modelo a partir de esos resultados.</p>
+<p><a href="https://monte-carlo-mineria.vercel.app">monte-carlo-mineria.vercel.app</a></p>
+</footer>
+</main>
+</body>
+</html>
