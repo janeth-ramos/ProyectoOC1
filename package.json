@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.184",
+    "@openrouter/ai-sdk-provider": "^3.1.0",
     "@remotion/player": "^4.0.545",
     "ai": "^7.0.179",
     "next": "16.4.6",

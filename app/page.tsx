@@ -1,8 +1,21 @@
+import { CampoVivo } from "./components/CampoVivo";
 import { ChatIA } from "./components/ChatIA";
-import { Contornos } from "./components/Contornos";
 import { Glyph } from "./components/Glyph";
+import { PanelVivo } from "./components/PanelVivo";
+import { ProgresoLectura, Revelar } from "./components/Revelar";
 import { RutaEducativa } from "./components/RutaEducativa";
 import { BIBLIOGRAFIA } from "./lib/contenido";
+
+const MARQUESINA = [
+  "Historia",
+  "Probabilidad",
+  "Distribuciones",
+  "Método",
+  "Fórmulas",
+  "Minería",
+  "Riesgo",
+  "Decisión",
+];
 
 const CASOS = [
   {
@@ -66,46 +79,80 @@ export default function Home() {
           </a>
         </div>
       </header>
+      <ProgresoLectura />
+      <Revelar />
 
       <main id="inicio">
         <section className="hero">
-          <Contornos className="hero-contornos" />
-          <div className="contenedor hero-inner">
-            <p className="eyebrow">Plataforma educativa interactiva</p>
-            <h1>
-              Aprende a decidir cuando <em>el futuro es incierto.</em>
-            </h1>
-            <p className="lede">
-              Una ruta guiada de siete pasos: desde el solitario de Ulam en 1946 hasta una mina real bajo incertidumbre. Con animaciones, experimentos, fórmulas y un asistente que responde tus preguntas.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href="#paso-1">
-                Comenzar la ruta
-                <Glyph name="flecha" size={17} />
-              </a>
-              <a className="btn btn-ghost" href="#paso-6">Ir al simulador</a>
+          <CampoVivo />
+          <div className="hero-aurora" aria-hidden="true"><i /><i /><i /></div>
+          <div className="contenedor hero-grid">
+            <div className="hero-inner">
+              <p className="eyebrow"><span className="eyebrow-pulso" aria-hidden="true" /> Plataforma educativa interactiva</p>
+              <h1>
+                <span className="linea">Aprende a decidir</span>
+                <span className="linea">cuando <em>el futuro</em></span>
+                <span className="linea"><em>es incierto.</em></span>
+              </h1>
+              <p className="lede">
+                Una ruta guiada de siete pasos: desde el solitario de Ulam en 1946 hasta una mina real bajo incertidumbre. Con animaciones, experimentos, fórmulas y un asistente que responde tus preguntas.
+              </p>
+              <div className="hero-actions">
+                <a className="btn btn-primary" href="#paso-1">
+                  Comenzar la ruta
+                  <Glyph name="flecha" size={17} />
+                </a>
+                <a className="btn btn-ghost" href="#paso-6">Ir al simulador</a>
+              </div>
+              <dl className="hero-datos">
+                <div><dt>07</dt><dd>pasos guiados</dd></div>
+                <div><dt>10k</dt><dd>escenarios por corrida</dd></div>
+                <div><dt>P10·P50·P90</dt><dd>decidir con el rango completo</dd></div>
+              </dl>
+              <p className="hero-firma">Diseñado y construido por <strong>Janeth Ramos</strong></p>
             </div>
-            <p className="hero-firma">Diseñado y construido por <strong>Janeth Ramos</strong></p>
+            <PanelVivo />
+          </div>
+
+          <div className="marquesina" aria-hidden="true">
+            <div className="marquesina-pista">
+              {[...MARQUESINA, ...MARQUESINA].map((t, i) => (
+                <span key={`${t}-${i}`}>{t}<i>✦</i></span>
+              ))}
+            </div>
           </div>
         </section>
 
         <RutaEducativa />
 
-        <section className="seccion" id="casos">
+        <section className="seccion" id="casos" data-num="01">
           <div className="contenedor">
-            <div className="seccion-cabecera">
+            <div className="seccion-cabecera" data-reveal>
               <p className="eyebrow">Después de los conceptos</p>
               <h2>Donde la minería usa Monte Carlo</h2>
               <p>La incertidumbre está en cada etapa del proyecto. Estas son cinco aplicaciones donde la simulación aporta información que un promedio no puede dar.</p>
             </div>
             <div className="casos-grid">
-              {CASOS.map((caso) => (
-                <article className={caso.destacado ? "caso destacado" : "caso"} key={caso.titulo}>
+              {CASOS.map((caso, i) => (
+                <article
+                  className={caso.destacado ? "caso destacado" : "caso"}
+                  key={caso.titulo}
+                  data-reveal
+                  data-spot
+                  style={{ transitionDelay: `${i * 70}ms` }}
+                >
                   <div className="caso-glyph"><Glyph name={caso.glyph} size={caso.destacado ? 34 : 26} /></div>
                   <div>
                     <h3>{caso.titulo}</h3>
                     <p>{caso.texto}</p>
                   </div>
+                  {caso.destacado && (
+                    <div className="caso-rango" aria-hidden="true">
+                      <div><small>P10</small><i style={{ height: "34%" }} /><b>−12,3</b></div>
+                      <div><small>P50</small><i style={{ height: "64%" }} /><b>81,8</b></div>
+                      <div><small>P90</small><i style={{ height: "94%" }} /><b>121,4</b></div>
+                    </div>
+                  )}
                   <span className="caso-tag">{caso.tag}</span>
                 </article>
               ))}
@@ -113,9 +160,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="seccion chat-seccion" id="chat-ia">
+        <section className="seccion chat-seccion" id="chat-ia" data-num="02">
           <div className="contenedor chat-layout">
-            <div className="chat-lado">
+            <div className="chat-lado" data-reveal>
               <p className="eyebrow">Asistente de IA</p>
               <h2>Sigue explorando con preguntas</h2>
               <p>¿Qué significa realmente P10? ¿Cuántas iteraciones bastan? ¿Cómo se modela la incertidumbre geológica? Escríbelo y el asistente te responde en español.</p>
@@ -125,20 +172,22 @@ export default function Home() {
                 <li><span>03</span> Buenas prácticas y errores frecuentes al modelar.</li>
               </ul>
             </div>
-            <ChatIA />
+            <div data-reveal data-spot className="chat-reveal">
+              <ChatIA />
+            </div>
           </div>
         </section>
 
-        <section className="seccion bibliografia" id="bibliografia">
+        <section className="seccion bibliografia" id="bibliografia" data-num="03">
           <div className="contenedor">
-            <div className="seccion-cabecera">
+            <div className="seccion-cabecera" data-reveal>
               <p className="eyebrow">Para profundizar</p>
               <h2>Bibliografía y fuentes</h2>
               <p>Referencias verificadas que sostienen el contenido histórico, metodológico y minero de esta ruta. Los enlaces proceden de repositorios institucionales, editoriales y publicaciones técnicas.</p>
             </div>
             <ol className="refs">
-              {BIBLIOGRAFIA.map((ref) => (
-                <li key={ref.url}>
+              {BIBLIOGRAFIA.map((ref, i) => (
+                <li key={ref.url} data-reveal style={{ transitionDelay: `${Math.min(i, 6) * 45}ms` }}>
                   <span>{ref.autores} ({ref.ano}).</span>
                   <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.titulo}</a>
                   <small>{ref.tipo}</small>
@@ -162,6 +211,7 @@ export default function Home() {
             <a href="#ruta">Ruta</a>
             <a href="#casos">Aplicaciones</a>
             <a href="#bibliografia">Fuentes</a>
+            <a href="/informes/">Informes</a>
           </div>
         </div>
       </footer>

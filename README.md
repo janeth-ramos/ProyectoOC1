@@ -12,7 +12,7 @@ Plataforma educativa interactiva en español creada por **Janeth Ramos**. La por
 - **Player de Remotion**: pieza animada “De un número a una distribución”, reproducible dentro de la web con controles y pantalla completa.
 - **Simulador en vivo**: ajusta ley, tonelaje, precio y costo; el histograma y los percentiles P10/P50/P90 se recalculan al instante.
 - **Bibliografía verificada**: 11 referencias históricas, metodológicas y mineras con enlaces a repositorios institucionales o editoriales.
-- **Asistente de IA** con AI SDK y Vercel AI Gateway.
+- **Asistente de IA** con AI SDK: usa **OpenRouter** (modelos gratuitos) o **Vercel AI Gateway** según las credenciales disponibles.
 
 > Todos los números del simulador son ilustrativos. No constituyen un estudio técnico ni una recomendación de inversión.
 
@@ -23,11 +23,24 @@ npm install
 npm run dev
 ```
 
-Abre http://localhost:3000. La ruta y el simulador funcionan sin credenciales. Para el chat, crea un archivo `.env.local` a partir de `.env.example` y añade tu `AI_GATEWAY_API_KEY`.
+Abre http://localhost:3000. La ruta y el simulador funcionan sin credenciales. Para el chat, crea un archivo `.env.local` a partir de `.env.example` y añade **una** de estas credenciales:
 
 ```bash
 cp .env.example .env.local
 ```
+
+### Chat gratis con OpenRouter (recomendado)
+
+1. Crea una clave en https://openrouter.ai/keys. El formato es `sk-or-v1-…`.
+2. En `.env.local` escribe `OPENROUTER_API_KEY=sk-or-v1-…` y reinicia `npm run dev`.
+3. Por defecto se usa `nvidia/nemotron-3-ultra-550b-a55b:free`. Puedes cambiarlo con `OPENROUTER_MODEL` (por ejemplo `inclusionai/ling-3.2-flash:free`).
+4. La clave solo se lee en el servidor (`app/api/chat/route.ts`); el navegador nunca la recibe.
+
+> Los modelos gratuitos de OpenRouter tienen límites de uso. Si se agotan, cambia de modelo o usa AI Gateway.
+
+### Alternativa: Vercel AI Gateway
+
+En local, define `AI_GATEWAY_API_KEY`. En Vercel, AI Gateway se autentica por OIDC y no requiere clave, pero el equipo necesita un método de pago válido para desbloquear los créditos gratuitos.
 
 ### Remotion Studio
 

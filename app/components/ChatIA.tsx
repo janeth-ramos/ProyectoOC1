@@ -32,7 +32,7 @@ export function ChatIA() {
   }
 
   return (
-    <div className="chat" id="chat-ia">
+    <div className="chat" id="chat-panel">
       <div className="chat-cabecera">
         <div className="chat-titulo">
           <span className="chat-icono"><Glyph name="chispa" size={20} /></span>

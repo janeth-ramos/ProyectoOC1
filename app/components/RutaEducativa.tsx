@@ -105,7 +105,7 @@ export function RutaEducativa() {
       <Contornos className="ruta-contornos" />
 
       <div className="contenedor">
-        <div className="ruta-cabecera">
+        <div className="ruta-cabecera" data-reveal>
           <div>
             <p className="eyebrow">Ruta interactiva · 7 pasos</p>
             <h2>Aprende Monte Carlo avanzando</h2>
@@ -118,7 +118,7 @@ export function RutaEducativa() {
         </div>
 
         <div className="ruta-layout">
-          <nav className="ruta-indice" aria-label="Pasos de la ruta">
+          <nav className="ruta-indice" aria-label="Pasos de la ruta" data-reveal>
             {PASOS.map((p, i) => (
               <button
                 key={p.num}
@@ -136,7 +136,8 @@ export function RutaEducativa() {
             ))}
           </nav>
 
-          <div className="ruta-escenario">
+          <div className="ruta-escenario" data-reveal data-spot>
+            <span className="paso-fantasma" aria-hidden="true" key={`fantasma-${paso}`}>{PASOS[paso].num}</span>
             <div className="burbujas" aria-hidden="true">
               {burbujas.map((b, i) => (
                 <i
