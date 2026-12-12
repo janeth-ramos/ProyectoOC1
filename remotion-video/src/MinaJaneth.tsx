@@ -129,7 +129,8 @@ const Rotulo: React.FC<{
 const Intro: React.FC = () => {
   const titulo = useEntrada(16, 24);
   const subtitulo = useEntrada(46, 24);
-  const chips = useEntrada(76, 24);
+  const definicion = useEntrada(84, 24);
+  const chips = useEntrada(110, 24);
 
   return (
     <Escena frames={210}>
@@ -179,14 +180,26 @@ const Intro: React.FC = () => {
         </div>
         <div
           style={{
+            marginTop: 22,
+            fontSize: 27,
+            color: GRIS,
+            letterSpacing: 0.4,
+            opacity: definicion.opacidad,
+            translate: `0px ${definicion.desplazamiento}px`,
+          }}
+        >
+          Un agente no es un chat: decide, usa herramientas y pide permiso.
+        </div>
+        <div
+          style={{
             display: "flex",
             gap: 16,
-            marginTop: 58,
+            marginTop: 34,
             opacity: chips.opacidad,
             translate: `0px ${chips.desplazamiento}px`,
           }}
         >
-          {["OpenCode", "Motor determinista", "Web real"].map((texto) => (
+          {["Modelo", "Herramientas", "Reglas", "Memoria"].map((texto) => (
             <div
               key={texto}
               style={{
@@ -439,9 +452,10 @@ const Paso: React.FC<{
   n: string;
   icono: string;
   titulo: string;
+  etiqueta: string;
   texto: string;
   desde: number;
-}> = ({ n, icono, titulo, texto, desde }) => {
+}> = ({ n, icono, titulo, etiqueta, texto, desde }) => {
   const e = useEntrada(desde, 18);
   return (
     <div
@@ -496,6 +510,21 @@ const Paso: React.FC<{
       >
         {titulo}
       </div>
+      <div
+        style={{
+          display: "inline-block",
+          marginTop: 10,
+          padding: "6px 14px",
+          borderRadius: 999,
+          border: "1px solid rgba(216,180,254,0.28)",
+          background: "rgba(168,85,247,0.12)",
+          color: VIOLETA_CLARO,
+          fontSize: 17,
+          letterSpacing: 0.6,
+        }}
+      >
+        {etiqueta}
+      </div>
       <div style={{ color: GRIS, fontSize: 24, lineHeight: 1.42, marginTop: 12 }}>
         {texto}
       </div>
@@ -513,24 +542,28 @@ const Flujo: React.FC = () => {
       n: "01",
       icono: "{ }",
       titulo: "Brief",
+      etiqueta: "Entrada",
       texto: "Cinco números y una pregunta. Nada de prosa.",
     },
     {
       n: "02",
       icono: "∑",
       titulo: "Motor",
+      etiqueta: "Herramienta · calcula",
       texto: "10.000 escenarios. Misma semilla, mismos números.",
     },
     {
       n: "03",
       icono: "¶",
       titulo: "Ficha",
+      etiqueta: "Modelo + cerebro/ + skill",
       texto: "Tutor y consultor. Seis secciones con fuente.",
     },
     {
       n: "04",
       icono: "✓",
       titulo: "Revisor",
+      etiqueta: "Control · 7/7",
       texto: "Siete verificaciones. Si falla, no se publica.",
     },
   ];
@@ -600,7 +633,7 @@ const Flujo: React.FC = () => {
               letterSpacing: 0.5,
             }}
           >
-            El motor calcula · el modelo redacta · el revisor controla
+            El modelo decide · el motor calcula · el revisor controla · tú apruebas
           </div>
         </div>
 
